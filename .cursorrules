@@ -1,0 +1,91 @@
+# Cursor Rules for Amazon Bedrock Image Generation App
+
+## Project Overview
+- **Frontend Application**: HTML, CSS, JavaScript based image generation tool
+- **API Integration**: Amazon Bedrock API for AI image generation
+- **Design Theme**: Black background with neon accents (cyan, magenta, green, purple)
+- **Core Feature**: Generate images based on user-provided images and prompts
+- **User Experience**: Intuitive, modern, and visually striking interface
+
+## Frontend Development Standards
+- **HTML5**: Semantic markup, accessibility-first approach
+- **CSS3**: Modern CSS with flexbox/grid, custom properties, animations
+- **JavaScript**: ES6+ features, async/await, modular architecture
+- **Responsive Design**: Mobile-first approach, fluid layouts
+- **Performance**: Optimized images, lazy loading, efficient DOM manipulation
+
+## Design System & UI/UX
+### Color Palette
+```css
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  --neon-cyan: #00ffff;
+  --neon-magenta: #ff00ff;
+  --neon-green: #00ff00;
+  --neon-purple: #8b00ff;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #888888;
+}
+```
+
+### Design Principles
+- **Dark Theme**: Black backgrounds with neon accents
+- **Glowing Effects**: Subtle box-shadow and text-shadow for neon elements
+- **Smooth Animations**: CSS transitions and transforms for interactions
+- **Modern Typography**: Clean, readable fonts with proper hierarchy
+- **Intuitive Navigation**: Clear visual hierarchy and user flow
+
+## Amazon Bedrock Integration
+### API Configuration
+- Store API keys securely in environment variables
+- Implement proper error handling for API failures
+- Add loading states and progress indicators
+- Support for multiple image formats (PNG, JPEG, WebP)
+
+### Image Handling
+- Drag & drop file upload functionality
+- Image preview before processing
+- Progress tracking for generation process
+- Download generated images
+- Image optimization and compression
+
+## Code Style & Architecture
+- **Indentation**: 2 spaces
+- **Naming**: camelCase for variables, kebab-case for CSS classes
+- **Structure**: Modular JavaScript with clear separation of concerns
+- **Comments**: Document complex logic and API interactions
+- **Error Handling**: Graceful degradation with user-friendly messages
+
+## User Experience Features
+- **Drag & Drop**: Intuitive file upload interface
+- **Real-time Feedback**: Loading animations and progress bars
+- **Image Gallery**: Display generated images with download options
+- **Settings Panel**: Adjust generation parameters
+- **Keyboard Shortcuts**: Power user functionality
+- **Responsive Design**: Works on desktop, tablet, and mobile
+
+## Performance Optimization
+- **Lazy Loading**: Load images as needed
+- **Image Compression**: Optimize uploads and downloads
+- **Caching**: Store recent generations locally
+- **Bundle Optimization**: Minimize JavaScript and CSS
+- **API Rate Limiting**: Handle Bedrock API limits gracefully
+
+## Security & Best Practices
+- **Environment Variables**: Never expose API keys in client code
+- **Input Validation**: Sanitize user inputs and file uploads
+- **CORS Configuration**: Proper cross-origin resource sharing
+- **File Size Limits**: Prevent oversized uploads
+- **Error Boundaries**: Graceful error handling throughout the app
+
+## Development Workflow
+- **Live Reload**: Fast development with hot reloading
+- **Version Control**: Clear commit messages with conventional format
+- **Testing**: Manual testing of image generation flows
+- **Documentation**: Inline comments for complex features
+- **Deployment**: Optimized build for production hosting
+
+

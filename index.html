@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDIATECH - AI Video Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AWS SDK for Bedrock API -->
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1000.0.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>MEDIATECH</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary" id="loginBtn">
+                    <i class="fas fa-user"></i>
+                    Login
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+        <!-- Video Display Area -->
+        <section class="video-display">
+            <div class="display-container" id="displayContainer">
+                <div class="upload-prompt" id="uploadPrompt">
+                    <i class="fas fa-video"></i>
+                    <p>Your generated video will appear here</p>
+                </div>
+                <div class="video-preview" id="videoPreview" style="display: none;">
+                    <video id="generatedVideo" controls autoplay muted>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-overlay">
+                        <button class="btn-download" id="downloadBtn">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </button>
+                        <button class="btn-tiktok" id="uploadTikTokBtn">
+                            <i class="fab fa-tiktok"></i>
+                            Upload to TikTok
+                        </button>
+                    </div>
+                </div>
+                <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating your video...</p>
+                </div>
+            </div>
+        </section>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Video Upload Section -->
+                <section class="upload-section">
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop image here</p>
+                            <span class="upload-hint">or click to browse</span>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                </section>
+
+                <!-- Style Selection -->
+                <section class="style-section">
+                    <div class="section-header">
+                        <h3>Vibe & Style</h3>
+                        <div class="sparkle-icons">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="style-grid">
+                        <button class="style-option" data-style="studio">
+                            <span class="style-title">Studio Shot</span>
+                            <span class="style-desc">Professional studio lighting</span>
+                        </button>
+                        <button class="style-option" data-style="cozy">
+                            <span class="style-title">Cozy</span>
+                            <span class="style-desc">Warm, comfortable</span>
+                        </button>
+                        <button class="style-option" data-style="minimalist">
+                            <span class="style-title">Minimalist</span>
+                            <span class="style-desc">Clean, simple aesthetic</span>
+                        </button>
+                        <button class="style-option" data-style="aesthetic">
+                            <span class="style-title">Aesthetic</span>
+                            <span class="style-desc">Instagram-worthy beauty</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Generation Controls -->
+                <section class="controls-section">
+                    <div class="prompt-input">
+                        <label for="promptInput">Additional Prompt (Optional)</label>
+                        <textarea id="promptInput" placeholder="Describe any specific video effects or movements you'd like..."></textarea>
+                    </div>
+                    <button class="btn-generate" id="generateBtn" disabled>
+                        <i class="fas fa-magic"></i>
+                        Generate Video
+                    </button>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>MEDIATECH</h2>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <input type="email" id="emailInput" placeholder="email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="passwordInput" placeholder="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Log In</button>
+                <button type="button" class="btn-tiktok-login">
+                    <i class="fab fa-tiktok"></i>
+                    Log in with TikTok
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div class="modal" id="scheduleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Upload Time</h2>
+                <button class="close-btn" id="closeScheduleModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="schedule-form">
+                <div class="time-date-container">
+                    <div class="time-section">
+                        <div class="time-display">07:00</div>
+                        <label>Time</label>
+                    </div>
+                    <div class="date-section">
+                        <div class="date-display">19/9/2025</div>
+                        <label>Date</label>
+                    </div>
+                </div>
+                <button class="btn-secondary" id="setDateBtn">Set Date</button>
+                <button class="btn-tiktok" id="scheduleTikTokBtn">
+                    <i class="fab fa-tiktok"></i>
+                    Upload to TikTok
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuration and API files -->
+    <script src="config.js"></script>
+    <script src="bedrock-api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
